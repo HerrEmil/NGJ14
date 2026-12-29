@@ -32,10 +32,11 @@ public class LoseOnTimeExpire : MonoBehaviour
 			canvas.transform,
 			new Vector2(0f, 1f),
 			new Vector2(0f, 1f),
-			new Vector2(220f, -40f),
+			new Vector2(16f, -40f),
 			28,
 			TextAnchor.MiddleLeft,
 			Color.white);
+		countDownGui.rectTransform.pivot = new Vector2(0f, 0.5f);
 	}
 
 	void FixedUpdate()
@@ -44,8 +45,7 @@ public class LoseOnTimeExpire : MonoBehaviour
 			return;
 		remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
 
-		var roundedRestMilis = Mathf.Round(remainingTime * 100) % 100;
-		countDownGui.text = "Remaining Time: " + Mathf.Floor(remainingTime) + "." + roundedRestMilis;
+		countDownGui.text = $"Remaining Time: {remainingTime:F2}";
 
 		if (remainingTime <= 0)
 		{
